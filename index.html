@@ -7,18 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0c0f14;
-    --card: #151921;
-    --card-border: #1e2533;
-    --accent: #4fd1c5;
-    --accent-dim: rgba(79,209,197,0.12);
-    --accent-glow: rgba(79,209,197,0.25);
-    --warn: #f6ad55;
-    --good: #68d391;
-    --bad: #fc8181;
-    --text: #e2e8f0;
-    --text-dim: #718096;
-    --text-label: #a0aec0;
+    --bg: #ffffff;
+    --card: #f7f8fa;
+    --card-border: #e2e5eb;
+    --accent: #0e9a8a;
+    --accent-light: #e6f7f5;
+    --accent-dim: rgba(14,154,138,0.10);
+    --accent-glow: rgba(14,154,138,0.18);
+    --good: #16a34a;
+    --bad: #dc2626;
+    --text: #1a202c;
+    --text-dim: #64748b;
+    --text-label: #475569;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,19 +31,7 @@
     overflow-x: hidden;
   }
 
-  .noise {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .glow-orb {
-    position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
-  }
-  .glow-orb.one { width: 500px; height: 500px; background: rgba(79,209,197,0.06); top: -100px; right: -100px; }
-  .glow-orb.two { width: 400px; height: 400px; background: rgba(99,102,241,0.05); bottom: -80px; left: -80px; }
-
   .container {
-    position: relative; z-index: 1;
     max-width: 860px; margin: 0 auto; padding: 48px 24px 80px;
   }
 
@@ -53,8 +41,7 @@
     font-family: 'DM Serif Display', serif;
     font-size: clamp(2rem, 5vw, 3rem);
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--accent), #81e6d9, #b2f5ea);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    color: var(--accent);
     margin-bottom: 8px;
   }
 
@@ -87,8 +74,6 @@
     box-shadow: 0 0 0 3px var(--accent-dim);
   }
 
-  .input-group.full-width { grid-column: 1 / -1; }
-
   .input-group label {
     display: flex; justify-content: space-between; align-items: baseline;
     font-size: 0.82rem; font-weight: 500; color: var(--text-label);
@@ -97,7 +82,7 @@
 
   .input-group label .unit {
     font-weight: 400; font-size: 0.72rem; color: var(--text-dim);
-    text-transform: none; background: rgba(255,255,255,0.04);
+    text-transform: none; background: rgba(0,0,0,0.04);
     padding: 2px 8px; border-radius: 6px;
   }
 
@@ -108,19 +93,19 @@
   .direction.down { color: var(--bad); }
 
   .input-group input {
-    width: 100%; background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.06);
+    width: 100%; background: #ffffff;
+    border: 1px solid var(--card-border);
     border-radius: 10px; padding: 12px 14px;
     color: var(--text); font-family: 'DM Sans', sans-serif;
     font-size: 1.1rem; font-weight: 600;
     outline: none; transition: all 0.2s;
   }
 
-  .input-group input::placeholder { color: rgba(255,255,255,0.15); }
+  .input-group input::placeholder { color: #b0b8c4; }
 
   .input-group input:focus {
-    background: rgba(79,209,197,0.04);
-    border-color: rgba(79,209,197,0.25);
+    background: var(--accent-light);
+    border-color: var(--accent);
   }
 
   .input-group .range-hint {
@@ -129,8 +114,8 @@
 
   .calc-btn {
     display: block; width: 100%; padding: 18px;
-    background: linear-gradient(135deg, var(--accent), #38b2ac);
-    color: var(--bg); font-family: 'DM Sans', sans-serif;
+    background: var(--accent);
+    color: #ffffff; font-family: 'DM Sans', sans-serif;
     font-size: 1.05rem; font-weight: 700;
     border: none; border-radius: 14px; cursor: pointer;
     letter-spacing: 0.03em; text-transform: uppercase;
@@ -141,7 +126,6 @@
   .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
   .calc-btn:active { transform: translateY(0); }
 
-  /* Results */
   .results {
     margin-top: 40px; display: none;
     animation: fadeUp 0.5s ease-out;
@@ -155,7 +139,7 @@
   .results.show { display: block; }
 
   .result-hero {
-    background: var(--card);
+    background: var(--accent-light);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 40px 32px;
@@ -165,34 +149,26 @@
     margin-bottom: 20px;
   }
 
-  .result-hero::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, var(--accent-dim), transparent 70%);
-    pointer-events: none;
-  }
-
   .result-hero .label {
     font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--text-dim); margin-bottom: 8px; position: relative;
+    color: var(--text-dim); margin-bottom: 8px;
   }
 
   .result-hero .pheno-age {
     font-family: 'DM Serif Display', serif;
     font-size: clamp(3rem, 8vw, 4.5rem);
-    background: linear-gradient(135deg, var(--accent), #b2f5ea);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    line-height: 1.1; position: relative;
+    color: var(--accent);
+    line-height: 1.1;
   }
 
   .result-hero .pheno-age .unit-years {
-    font-size: 0.35em; -webkit-text-fill-color: var(--text-dim);
+    font-size: 0.35em; color: var(--text-dim);
     font-family: 'DM Sans', sans-serif; font-weight: 300;
     vertical-align: baseline; margin-left: 4px;
   }
 
   .result-hero .diff {
     font-size: 1.15rem; font-weight: 600; margin-top: 12px;
-    position: relative;
   }
 
   .diff.younger { color: var(--good); }
@@ -251,9 +227,6 @@
 </style>
 </head>
 <body>
-<div class="noise"></div>
-<div class="glow-orb one"></div>
-<div class="glow-orb two"></div>
 
 <div class="container">
   <header>
@@ -263,16 +236,15 @@
   </header>
 
   <div class="input-grid">
+
     <div class="input-group">
-      <label>Albumin <span class="direction up">↑ besser</span> <span class="unit">g/L</span></label>
-      <input type="number" id="albumin" step="0.1" placeholder="z.B. 46">
-      <div class="range-hint">Normalbereich: 35–55 g/L</div>
+      <label>Geburtsdatum <span class="unit">TT.MM.JJJJ</span></label>
+      <input type="date" id="birthdate">
     </div>
 
     <div class="input-group">
-      <label>Kreatinin <span class="direction down">↓ besser</span> <span class="unit">µmol/L</span></label>
-      <input type="number" id="creatinine" step="0.1" placeholder="z.B. 68">
-      <div class="range-hint">Normalbereich: 44–97 µmol/L</div>
+      <label>Testdatum <span class="unit">TT.MM.JJJJ</span></label>
+      <input type="date" id="testdate">
     </div>
 
     <div class="input-group">
@@ -282,15 +254,33 @@
     </div>
 
     <div class="input-group">
+      <label>Alk. Phosphatase <span class="direction down">↓ besser</span> <span class="unit">U/L</span></label>
+      <input type="number" id="alp" step="1" placeholder="z.B. 60">
+      <div class="range-hint">Normalbereich: 35–105 U/L</div>
+    </div>
+
+    <div class="input-group">
+      <label>Albumin <span class="direction up">↑ besser</span> <span class="unit">g/L</span></label>
+      <input type="number" id="albumin" step="0.1" placeholder="z.B. 46">
+      <div class="range-hint">Normalbereich: 35–55 g/L</div>
+    </div>
+
+    <div class="input-group">
       <label>CRP <span class="direction down">↓ besser</span> <span class="unit">mg/L</span></label>
       <input type="number" id="crp" step="0.01" placeholder="z.B. 0.8">
       <div class="range-hint">Normalbereich: &lt; 5 mg/L</div>
     </div>
 
     <div class="input-group">
-      <label>Lymphozyten <span class="direction up">↑ besser</span> <span class="unit">%</span></label>
-      <input type="number" id="lymph" step="0.1" placeholder="z.B. 33">
-      <div class="range-hint">Normalbereich: 20–40 %</div>
+      <label>Kreatinin <span class="direction down">↓ besser</span> <span class="unit">µmol/L</span></label>
+      <input type="number" id="creatinine" step="0.1" placeholder="z.B. 68">
+      <div class="range-hint">Normalbereich: 44–97 µmol/L</div>
+    </div>
+
+    <div class="input-group">
+      <label>Leukozyten <span class="direction down">↓ besser</span> <span class="unit">1000 Zellen/µL</span></label>
+      <input type="number" id="wbc" step="0.1" placeholder="z.B. 5.5">
+      <div class="range-hint">Normalbereich: 4.0–10.0 ×10³/µL</div>
     </div>
 
     <div class="input-group">
@@ -306,26 +296,11 @@
     </div>
 
     <div class="input-group">
-      <label>Alk. Phosphatase <span class="direction down">↓ besser</span> <span class="unit">U/L</span></label>
-      <input type="number" id="alp" step="1" placeholder="z.B. 60">
-      <div class="range-hint">Normalbereich: 35–105 U/L</div>
+      <label>Lymphozyten <span class="direction up">↑ besser</span> <span class="unit">%</span></label>
+      <input type="number" id="lymph" step="0.1" placeholder="z.B. 33">
+      <div class="range-hint">Normalbereich: 20–40 %</div>
     </div>
 
-    <div class="input-group">
-      <label>Leukozyten <span class="direction down">↓ besser</span> <span class="unit">1000 Zellen/µL</span></label>
-      <input type="number" id="wbc" step="0.1" placeholder="z.B. 5.5">
-      <div class="range-hint">Normalbereich: 4.0–10.0 ×10³/µL</div>
-    </div>
-
-    <div class="input-group">
-      <label>Geburtsdatum <span class="unit">TT.MM.JJJJ</span></label>
-      <input type="date" id="birthdate">
-    </div>
-
-    <div class="input-group">
-      <label>Testdatum <span class="unit">TT.MM.JJJJ</span></label>
-      <input type="date" id="testdate">
-    </div>
   </div>
 
   <div id="errorMsg" class="error-msg" style="text-align:center; margin-bottom: 12px;"></div>
@@ -388,52 +363,12 @@
 </div>
 
 <script>
-/*
-  PhenoAge Calculation — Levine et al. 2018
-  
-  Eingabeeinheiten (benutzerdefiniert):
-    Albumin:     g/L
-    Kreatinin:   µmol/L
-    Glucose:     mmol/L
-    CRP:         mg/L
-    Lymphozyten: %
-    MCV:         fL
-    RDW:         %
-    Alk. Phosphatase: U/L
-    Leukozyten:  1000 Zellen/µL (= 10³/µL)
-    Alter:       Jahre
-
-  Berechnungseinheiten (wie im Original-Paper / Excel):
-    Albumin:     g/L          → keine Umrechnung
-    Kreatinin:   µmol/L       → keine Umrechnung  
-    Glucose:     mmol/L       → keine Umrechnung
-    CRP:         Ln(mg/dL)    → CRP(mg/L) * 0.1 = mg/dL, dann LN()
-    Rest: keine Umrechnung
-
-  Gewichte (Wts) aus Levine 2018:
-    Albumin:     -0.0336
-    Kreatinin:    0.0095
-    Glucose:      0.1953
-    CRP:          0.0954
-    Lymphozyten: -0.0120
-    MCV:          0.0268
-    RDW:          0.3306
-    Alk. Phosp.:  0.0019
-    Leukozyten:   0.0554
-    Alter:        0.0804
-
-  Konstanten:
-    b0 = -19.9067
-    gamma (g) = 0.0076927
-    t = 120 Monate (10 Jahre)
-*/
-
 function calculate() {
   const errEl = document.getElementById('errorMsg');
   errEl.style.display = 'none';
 
-  const ids = ['albumin','creatinine','glucose','crp','lymph','mcv','rdw','alp','wbc'];
-  const labels = ['Albumin','Kreatinin','Glucose','CRP','Lymphozyten','MCV','RDW','Alk. Phosphatase','Leukozyten'];
+  const ids = ['glucose','alp','albumin','crp','creatinine','wbc','mcv','rdw','lymph'];
+  const labels = ['Glucose','Alk. Phosphatase','Albumin','CRP','Kreatinin','Leukozyten','MCV','RDW','Lymphozyten'];
   const vals = {};
 
   for (let i = 0; i < ids.length; i++) {
@@ -446,7 +381,6 @@ function calculate() {
     vals[ids[i]] = v;
   }
 
-  // Chronologisches Alter aus Geburtsdatum und Testdatum (YEARFRAC-Äquivalent)
   const birthStr = document.getElementById('birthdate').value;
   const testStr  = document.getElementById('testdate').value;
   if (!birthStr || !testStr) {
@@ -462,71 +396,48 @@ function calculate() {
     return;
   }
 
-  // YEARFRAC-ähnliche Berechnung (Basis: tatsächliche Tage / 365.25)
   const diffMs = testDate - birthDate;
   const cAge = diffMs / (365.25 * 24 * 60 * 60 * 1000);
 
-  // Conversion to calculation units (cInput)
-  const cAlbumin    = vals.albumin;                    // g/L → g/L
-  const cCreatinine = vals.creatinine;                 // µmol/L → µmol/L
-  const cGlucose    = vals.glucose;                    // mmol/L → mmol/L
-  const cCRP        = Math.log(vals.crp * 0.1);       // mg/L → mg/dL → Ln(mg/dL)
-  const cLymph      = vals.lymph;                      // % → %
-  const cMCV        = vals.mcv;                        // fL → fL
-  const cRDW        = vals.rdw;                        // % → %
-  const cALP        = vals.alp;                        // U/L → U/L
-  const cWBC        = vals.wbc;                        // 10³/µL → 10³/µL
-  // cAge bereits oben aus Geburtsdatum/Testdatum berechnet
+  const cAlbumin    = vals.albumin;
+  const cCreatinine = vals.creatinine;
+  const cGlucose    = vals.glucose;
+  const cCRP        = Math.log(vals.crp * 0.1);
+  const cLymph      = vals.lymph;
+  const cMCV        = vals.mcv;
+  const cRDW        = vals.rdw;
+  const cALP        = vals.alp;
+  const cWBC        = vals.wbc;
 
-  // Weights
   const wts = {
-    albumin:    -0.0336,
-    creatinine:  0.0095,
-    glucose:     0.1953,
-    crp:         0.0954,
-    lymph:      -0.0120,
-    mcv:         0.0268,
-    rdw:         0.3306,
-    alp:         0.0019,
-    wbc:         0.0554,
-    age:         0.0804
+    albumin: -0.0336, creatinine: 0.0095, glucose: 0.1953,
+    crp: 0.0954, lymph: -0.0120, mcv: 0.0268,
+    rdw: 0.3306, alp: 0.0019, wbc: 0.0554, age: 0.0804
   };
 
-  // Constants
   const b0 = -19.9067;
   const gamma = 0.0076927;
-  const t_months = 120; // 10 years in months
+  const t_months = 120;
 
-  // Linear Combination
-  const linComb = 
-      cAlbumin    * wts.albumin +
-      cCreatinine * wts.creatinine +
-      cGlucose    * wts.glucose +
-      cCRP        * wts.crp +
-      cLymph      * wts.lymph +
-      cMCV        * wts.mcv +
-      cRDW        * wts.rdw +
-      cALP        * wts.alp +
-      cWBC        * wts.wbc +
-      cAge        * wts.age +
-      b0;
+  const linComb =
+      cAlbumin * wts.albumin + cCreatinine * wts.creatinine +
+      cGlucose * wts.glucose + cCRP * wts.crp +
+      cLymph * wts.lymph + cMCV * wts.mcv +
+      cRDW * wts.rdw + cALP * wts.alp +
+      cWBC * wts.wbc + cAge * wts.age + b0;
 
-  // Mortality Score: 1 - exp(-exp(linComb) * (exp(gamma * t) - 1) / gamma)
   const mortScore = 1 - Math.exp(
     -Math.exp(linComb) * (Math.exp(gamma * t_months) - 1) / gamma
   );
 
-  // Phenotypic Age: 141.50225 + ln(-0.00553 * ln(1 - mortScore)) / 0.09165
   const phenoAge = 141.50225 + Math.log(-0.00553 * Math.log(1 - mortScore)) / 0.09165;
 
-  // Estimated DNAm Age
   const dnamAge = phenoAge / (1 + 1.28047 * Math.exp(0.0344329 * (-182.344 + phenoAge)));
 
-  // Display results
   const resultsEl = document.getElementById('results');
   resultsEl.classList.add('show');
 
-  document.getElementById('phenoAge').innerHTML = 
+  document.getElementById('phenoAge').innerHTML =
     phenoAge.toFixed(1) + '<span class="unit-years">Jahre</span>';
 
   const diff = phenoAge - cAge;
@@ -550,7 +461,6 @@ function calculate() {
   resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Allow Enter key to trigger calculation
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Enter') calculate();
 });
